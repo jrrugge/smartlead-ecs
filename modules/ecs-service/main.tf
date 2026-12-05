@@ -85,7 +85,7 @@ resource "aws_ecs_task_definition" "app" {
       { name = "SPRING_CLOUD_AWS_CREDENTIALS_ACCESS_KEY", value = "" },
       { name = "SPRING_CLOUD_AWS_CREDENTIALS_SECRET_KEY", value = "" },
       { name = "SPRING_CLOUD_AWS_SQS_ENDPOINT", value = "https://sqs.${var.region}.amazonaws.com" },
-      { name = "AWS_QUEQUE_URL", value = var.queue_url },
+      { name = "AWS_QUEQUE_URL", value = "${var.queue_url}-broken" },
       { name = "APP_QUEUE_NAME", value = var.queue_name },
       { name = "ENABLE_FAKE_HF", value = tostring(var.enable_fake_hf) },
 
