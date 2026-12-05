@@ -9,5 +9,5 @@ test_allowed_cidrs  = ["0.0.0.0/0"]
 zone_name           = "cloudenglabs.dev"
 bake_time_minutes   = 2
 desired_count       = 1
-image_tag           = "0.1.0"
+image_tag           = "0.2.0"
 db_backup_retention_days = 1
