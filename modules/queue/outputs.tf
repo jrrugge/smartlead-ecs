@@ -12,3 +12,8 @@ output "queue_url" {
   description = "URL the app sends messages to."
   value       = aws_sqs_queue.main.url
 }
+
+output "queue_name" {
+  description = "Name of the main queue."
+  value       = aws_sqs_queue.main.name
+}

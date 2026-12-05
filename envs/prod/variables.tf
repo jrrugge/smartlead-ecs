@@ -42,3 +42,24 @@ variable "zone_name" {
   type        = string
   description = "Route 53 hosted zone for the domain. Leave empty for plain HTTP."
 }
+
+variable "bake_time_minutes" {
+  type        = number
+  description = "How long the old version waits after a release, ready for a rollback."
+}
+
+variable "desired_count" {
+  type        = number
+  description = "How many copies of the app to run."
+}
+
+variable "image_tag" {
+  type        = string
+  description = "Version of the app image to run, for example 0.1.0."
+}
+
+variable "db_backup_retention_days" {
+  description = "Days to keep database backups. The free plan allows 1."
+  type        = number
+  default     = 7
+}
