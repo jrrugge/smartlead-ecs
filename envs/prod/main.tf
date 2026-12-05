@@ -72,4 +72,6 @@ module "ecs_service" {
   queue_arn  = module.queue.queue_arn
   queue_name = module.queue.queue_name
   queue_url  = module.queue.queue_url
+
+    app_version = var.image_tag
 }
