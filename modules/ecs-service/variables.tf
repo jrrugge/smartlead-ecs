@@ -145,3 +145,8 @@ variable "vpc_id" {
   type        = string
   description = "The VPC the tasks run in."
 }
+
+variable "app_version" {
+  type        = string
+  description = "Version label the running app reports at /actuator/info."
+}

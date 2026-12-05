@@ -88,6 +88,11 @@ resource "aws_ecs_task_definition" "app" {
       { name = "AWS_QUEQUE_URL", value = var.queue_url },
       { name = "APP_QUEUE_NAME", value = var.queue_name },
       { name = "ENABLE_FAKE_HF", value = tostring(var.enable_fake_hf) },
+
+      { name = "INFO_APP_VERSION", value = var.app_version },
+      { name = "MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE", value = "health,info" },
+      { name = "MANAGEMENT_INFO_ENV_ENABLED", value = "true" },
+
       { name = "MANAGEMENT_OTLP_METRICS_EXPORT_ENABLED", value = "false" },
       { name = "MANAGEMENT_OTLP_TRACING_EXPORT_ENABLED", value = "false" },
       { name = "OTEL_TRACES_EXPORTER", value = "none" },
