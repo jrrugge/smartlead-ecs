@@ -78,3 +78,17 @@ resource "aws_iam_role_policy_attachment" "deploy" {
   role       = aws_iam_role.deploy[each.key].name
   policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
 }
+
+# The plan role may write only the Terraform lock files, nothing else in the bucket
+data "aws_iam_policy_document" "plan_lock" {
+  statement {
+    actions   = ["s3:PutObject", "s3:DeleteObject"]
+    resources = ["${aws_s3_bucket.state.arn}/envs/*/terraform.tfstate.tflock"]
+  }
+}
+
+resource "aws_iam_role_policy" "plan_lock" {
+  name   = "state-lock-files"
+  role   = aws_iam_role.plan.id
+  policy = data.aws_iam_policy_document.plan_lock.json
+}
