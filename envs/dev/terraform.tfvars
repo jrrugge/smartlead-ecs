@@ -1,0 +1,9 @@
+db_multi_az         = false
+deletion_protection = false
+domain_name         = "smartlead-dev.cloudenglabs.dev"
+environment         = "dev"
+project             = "smartlead-ecs"
+region              = "us-east-1"
+single_nat_gateway  = true
+test_allowed_cidrs  = ["0.0.0.0/0"]
+zone_name           = "cloudenglabs.dev"
