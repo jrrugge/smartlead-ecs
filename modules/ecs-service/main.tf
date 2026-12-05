@@ -87,7 +87,6 @@ resource "aws_ecs_task_definition" "app" {
       { name = "SPRING_CLOUD_AWS_SQS_ENDPOINT", value = "https://sqs.${var.region}.amazonaws.com" },
       { name = "AWS_QUEQUE_URL", value = var.queue_url },
       { name = "APP_QUEUE_NAME", value = var.queue_name },
-      { name = "SERVER_PORT", value = "9090" },
       { name = "ENABLE_FAKE_HF", value = tostring(var.enable_fake_hf) },
 
       { name = "INFO_APP_VERSION", value = var.app_version },
