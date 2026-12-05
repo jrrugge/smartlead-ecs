@@ -5,7 +5,7 @@ on:
     paths:
       - "envs/**"
       - "modules/**"
-      - ".github/workflows/plan.yml"
+      - ".github/workflows/terraform-plan.yml"
 
 permissions:
   id-token: write

@@ -6,7 +6,7 @@ on:
     paths:
       - "envs/**"
       - "modules/**"
-      - ".github/workflows/apply.yml"
+      - ".github/workflows/terraform-apply.yml"
 
 permissions:
   id-token: write
